@@ -1,0 +1,243 @@
+/* General Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif; /* Replace with the actual font for a perfect match */
+}
+
+:root {
+    --dark-bg: #101014;
+    --card-bg: #1a1a2e;
+    --primary-color: #906ad9; /* The purple/blue glow color */
+    --text-color: #f0f0f0;
+    --secondary-text: #b0b0b0;
+}
+
+body {
+    background-color: var(--dark-bg);
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+/* --- Header Styling (Top Bar) --- */
+.header {
+    width: 100%;
+    max-width: 1000px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    margin-bottom: 20px;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+/* --- Main Portfolio Card Container --- */
+.portfolio-container {
+    width: 100%;
+    max-width: 900px; /* Adjust as needed */
+    padding: 20px;
+}
+
+.profile-card {
+    background: var(--card-bg);
+    border-radius: 15px;
+    padding: 40px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    /* Adding the purple border/glow effect */
+    border: 2px solid var(--primary-color);
+    background-image: linear-gradient(135deg, rgba(144, 106, 217, 0.1), rgba(26, 26, 46, 1));
+}
+
+/* --- Profile Header (Image and Name) --- */
+.profile-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.profile-photo {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+    border: 5px solid var(--card-bg); /* Match inner color */
+    outline: 3px solid var(--primary-color); /* The outer ring */
+    box-shadow: 0 0 10px rgba(144, 106, 217, 0.5);
+}
+
+.profile-card h1 {
+    font-size: 2.2rem;
+    margin-bottom: 5px;
+}
+
+.role {
+    color: var(--primary-color);
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 5px 15px;
+    background-color: rgba(144, 106, 217, 0.2);
+    display: inline-block;
+    border-radius: 5px;
+    margin-top: 10px;
+}
+
+/* --- Contact Info --- */
+.contact-info {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--primary-color);
+}
+
+.contact-info p {
+    color: var(--secondary-text);
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+}
+
+.contact-info .icon {
+    margin-right: 8px;
+    color: var(--primary-color);
+}
+
+/* --- Content Sections (About, Education, Skills) --- */
+.content-section {
+    margin-bottom: 30px;
+}
+
+.content-section h2 {
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+    color: var(--primary-color);
+    border-bottom: 2px solid rgba(144, 106, 217, 0.4);
+    padding-bottom: 5px;
+}
+
+/* Specific Two-Column Layout for Skills/Tools and Text */
+/* Using Flexbox or Grid for the two main columns seen in the image */
+.profile-card {
+    display: grid;
+    grid-template-areas:
+        "header header"
+        "contact contact"
+        "about skills"
+        "education skills"
+        "experience skills";
+    grid-template-columns: 1fr 1fr;
+    gap: 30px 50px; /* Adjust gap between rows and columns */
+}
+
+/* Assigning Grid Areas */
+.profile-header { grid-area: header; }
+.contact-info { grid-area: contact; }
+.about-me { grid-area: about; }
+.education { grid-area: education; }
+.experience { grid-area: experience; }
+.skills-tools { 
+    grid-area: skills; 
+    /* The skills column needs to span multiple rows visually, 
+       but for the grid, we just place it in its spot. 
+       A single grid-area covering the vertical space is cleaner.
+    */
+    grid-row: about-start / experience-end; 
+    /* Let's redefine the grid structure to better reflect the image's two columns */
+    /* The CSS grid structure above is a bit complex for this layout. Let's simplify and use the two-column idea for the body sections. */
+}
+
+/* --- Reverting to a simpler structure for clarity and flexibility --- */
+/* The layout in the image is essentially two main vertical columns below the contact info. */
+.main-content-layout {
+    display: flex;
+    gap: 40px;
+}
+
+.left-column {
+    flex: 1.5; /* Takes up slightly more space for text content */
+}
+
+.right-column {
+    flex: 1; /* Takes up less space for skills/tags */
+}
+
+/* Since the HTML is a single card, let's restructure the content-sections to map to the image: */
+
+/* For the layout below the header/contact, we need to create two columns: */
+.about-me, .education, .experience {
+    /* These belong to the left column in the image */
+    /* If using the grid template above, this would be fine, but it assumes fixed areas. */
+}
+
+.skills-tools {
+    /* This belongs to the right column in the image, spanning the height of the left columns. */
+}
+
+
+/* --- Tags/Skills Styling --- */
+.skills-group {
+    margin-bottom: 20px;
+}
+
+.skills-group h3 {
+    font-size: 1.1rem;
+    color: var(--text-color);
+    margin-bottom: 10px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tag {
+    background-color: rgba(144, 106, 217, 0.1);
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    transition: background-color 0.3s;
+}
+
+.tag:hover {
+    background-color: rgba(144, 106, 217, 0.3);
+}
+
+
+/* --- Responsive Design (Basic Start) --- */
+@media (max-width: 768px) {
+    /* Stack the content areas on smaller screens */
+    .profile-card {
+        grid-template-areas:
+            "header"
+            "contact"
+            "about"
+            "education"
+            "experience"
+            "skills";
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+
+    .profile-card h1 {
+        font-size: 1.8rem;
+    }
+
+    .contact-info {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
